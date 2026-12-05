@@ -1,0 +1,84 @@
+import bcrypt from "bcryptjs";
+import { AppError } from "../utils/AppError.js";
+import { validateRegister, validateLogin } from "../utils/validator.js";
+import {
+  signToken,
+  COOKIE_NAME,
+  cookieOptions,
+  clearCookieOptions,
+} from "../utils/token.js";
+import { createUser, findByEmail } from "../models/userModel.js";
+
+export async function register(req, res) {
+  const error = validateRegister(req.body);
+  if (error) {
+    throw new AppError(error, 400);
+  }
+
+  const fullName = (req.body.full_name ?? req.body.name).trim();
+  const email = req.body.email.trim().toLowerCase();
+  const gender = req.body.gender
+    ? req.body.gender.trim().toLowerCase()
+    : null;
+  const dateOfBirth = req.body.date_of_birth || null;
+  const heightCm =
+    req.body.height_cm !== undefined &&
+    req.body.height_cm !== null &&
+    req.body.height_cm !== ""
+      ? Number(req.body.height_cm)
+      : null;
+
+  const existing = await findByEmail(email);
+  if (existing) {
+    throw new AppError("Email already registered", 409);
+  }
+
+  const passwordHash = await bcrypt.hash(req.body.password, 10);
+  const user = await createUser({
+    fullName,
+    email,
+    passwordHash,
+    gender,
+    dateOfBirth,
+    heightCm,
+  });
+
+  res.status(201).json({ message: "Registered successfully", user });
+}
+
+export async function login(req, res) {
+  const error = validateLogin(req.body);
+  if (error) {
+    throw new AppError(error, 400);
+  }
+
+  const email = req.body.email.trim().toLowerCase();
+  const user = await findByEmail(email);
+  const passwordMatches = user
+    ? await bcrypt.compare(req.body.password, user.password_hash)
+    : false;
+
+  if (!user || !passwordMatches) {
+    throw new AppError("Invalid email or password", 401);
+  }
+
+  const token = signToken(user.id);
+  res.cookie(COOKIE_NAME, token, cookieOptions);
+  res.json({
+    message: "Logged in successfully",
+    user: {
+      id: user.id,
+      full_name: user.full_name,
+      email: user.email,
+      gender: user.gender,
+      date_of_birth: user.date_of_birth,
+      height_cm: user.height_cm,
+      role: user.role,
+    },
+  });
+}
+
+export function logout(req, res) {
+  res.clearCookie(COOKIE_NAME, clearCookieOptions);
+  res.json({ message: "Logged out successfully" });
+}

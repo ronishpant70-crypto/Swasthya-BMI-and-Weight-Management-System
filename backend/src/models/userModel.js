@@ -1,0 +1,54 @@
+import pool from "../config/db.js";
+
+export async function createUsersTable() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS users (
+      id SERIAL PRIMARY KEY,
+      full_name VARCHAR(100) NOT NULL,
+      email VARCHAR(255) UNIQUE NOT NULL,
+      password_hash TEXT NOT NULL,
+      gender VARCHAR(20)
+        CHECK (gender IN ('male', 'female', 'other')),
+      date_of_birth DATE,
+      height_cm DECIMAL(5, 2),
+      role VARCHAR(20) NOT NULL DEFAULT 'user'
+        CHECK (role IN ('admin', 'user')),
+      created_at TIMESTAMP NOT NULL DEFAULT NOW()
+    )
+  `);
+}
+
+const PUBLIC_COLUMNS =
+  "id, full_name, email, gender, date_of_birth, height_cm, role, created_at";
+
+export async function findByEmail(email) {
+  const result = await pool.query("SELECT * FROM users WHERE email = $1", [
+    email,
+  ]);
+  return result.rows[0];
+}
+
+export async function findById(id) {
+  const result = await pool.query(
+    `SELECT ${PUBLIC_COLUMNS} FROM users WHERE id = $1`,
+    [id],
+  );
+  return result.rows[0];
+}
+
+export async function createUser({
+  fullName,
+  email,
+  passwordHash,
+  gender = null,
+  dateOfBirth = null,
+  heightCm = null,
+}) {
+  const result = await pool.query(
+    `INSERT INTO users (full_name, email, password_hash, gender, date_of_birth, height_cm)
+     VALUES ($1, $2, $3, $4, $5, $6)
+     RETURNING ${PUBLIC_COLUMNS}`,
+    [fullName, email, passwordHash, gender, dateOfBirth, heightCm],
+  );
+  return result.rows[0];
+}
