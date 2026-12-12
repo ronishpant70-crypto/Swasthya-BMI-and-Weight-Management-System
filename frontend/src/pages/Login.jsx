@@ -5,10 +5,12 @@ import Alert from "../components/ui/Alert";
 import Button from "../components/ui/Button";
 import Input from "../components/ui/Input";
 import PasswordInput from "../components/ui/PasswordInput";
+import { useAuth } from "../context/useAuth";
 import { validateLogin } from "../utils/validators";
 
 export default function Login() {
   const navigate = useNavigate();
+  const { setUser } = useAuth();
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ type: "", message: "" });
@@ -55,11 +57,12 @@ export default function Login() {
         return;
       }
 
+      setUser(data.user ?? null);
       setStatus({
         type: "success",
         message: `Welcome back, ${data.user?.full_name || "User"}!`,
       });
-      setTimeout(() => navigate("/"), 700);
+      setTimeout(() => navigate("/dashboard"), 700);
     } catch {
       setStatus({
         type: "error",

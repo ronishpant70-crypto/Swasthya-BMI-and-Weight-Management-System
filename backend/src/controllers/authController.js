@@ -1,13 +1,22 @@
 import bcrypt from "bcryptjs";
 import { AppError } from "../utils/AppError.js";
-import { validateRegister, validateLogin } from "../utils/validator.js";
+import {
+  validateRegister,
+  validateLogin,
+  validateProfileUpdate,
+} from "../utils/validator.js";
 import {
   signToken,
   COOKIE_NAME,
   cookieOptions,
   clearCookieOptions,
 } from "../utils/token.js";
-import { createUser, findByEmail, findById } from "../models/userModel.js";
+import {
+  createUser,
+  findByEmail,
+  findById,
+  updateUserProfile,
+} from "../models/userModel.js";
 
 export async function register(req, res) {
   const error = validateRegister(req.body);
@@ -74,6 +83,7 @@ export async function login(req, res) {
       date_of_birth: user.date_of_birth,
       height_cm: user.height_cm,
       role: user.role,
+      created_at: user.created_at,
     },
   });
 }
@@ -84,6 +94,32 @@ export async function me(req, res) {
     throw new AppError("User no longer exists", 401);
   }
   res.json({ user });
+}
+
+export async function updateProfile(req, res) {
+  const error = validateProfileUpdate(req.body);
+  if (error) {
+    throw new AppError(error, 400);
+  }
+
+  const fullNameRaw = req.body.full_name ?? req.body.name;
+  const user = await updateUserProfile(req.userId, {
+    fullName: fullNameRaw ? fullNameRaw.trim() : null,
+    gender: req.body.gender ? req.body.gender.trim().toLowerCase() : null,
+    dateOfBirth: req.body.date_of_birth || null,
+    heightCm:
+      req.body.height_cm !== undefined &&
+      req.body.height_cm !== null &&
+      req.body.height_cm !== ""
+        ? Number(req.body.height_cm)
+        : null,
+  });
+
+  if (!user) {
+    throw new AppError("User not found", 404);
+  }
+
+  res.json({ message: "Profile updated", user });
 }
 
 export function logout(req, res) {

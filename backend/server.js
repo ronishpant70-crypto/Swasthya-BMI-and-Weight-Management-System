@@ -4,8 +4,12 @@ import cookieParser from "cookie-parser";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
+import pool from "./src/config/db.js";
 import { initDb } from "./src/config/initDb.js";
 import authRoutes from "./src/routes/authRoutes.js";
+import weightRoutes from "./src/routes/weightRoutes.js";
+import goalRoutes from "./src/routes/goalRoutes.js";
+import wellnessRoutes from "./src/routes/wellnessRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -18,21 +22,27 @@ app.get("/", (req, res) => {
   res.send("Swasthya backend says hello");
 });
 
-app.get("/api/health", (req, res) => {
+app.get("/api/health", async (req, res) => {
+  const result = await pool.query("SELECT NOW() AS now");
   res.json({
     status: "ok",
     message: "Server is healthy",
+    database: "connected",
+    timestamp: result.rows[0].now,
   });
 });
 
 app.get("/api/about", (req, res) => {
   res.json({
     project: "Swasthya: BMI and Weight Management System",
-    version: "v1.0.0",
+    version: "v1.1.0",
   });
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/weights", weightRoutes);
+app.use("/api/goals", goalRoutes);
+app.use("/api", wellnessRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

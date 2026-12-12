@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/useAuth";
 import Container from "./Container";
 import Button from "../ui/Button";
 
@@ -14,7 +15,18 @@ const navLinks = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
   const isAuthPage = pathname === "/login" || pathname === "/register";
+  const visibleNavLinks = user
+    ? [{ label: "Dashboard", to: "/dashboard" }, ...navLinks]
+    : navLinks;
+
+  async function handleLogout() {
+    await logout();
+    setOpen(false);
+    navigate("/");
+  }
 
   return (
     <header className="sticky top-0 z-20 bg-brand-700 text-white shadow-xs">
@@ -28,7 +40,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-7 md:flex">
           <nav aria-label="Primary navigation" className="flex items-center gap-6">
-            {navLinks.map((link) => (
+            {visibleNavLinks.map((link) => (
               <Link
                 key={link.label}
                 to={link.to}
@@ -39,14 +51,30 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <Button
-            as={Link}
-            to="/login"
-            variant={pathname === "/login" ? "mint" : "light"}
-            className="min-h-9 rounded-lg px-4 py-1.5 text-sm font-semibold"
-          >
-            Sign In
-          </Button>
+          {user ? (
+            <div className="flex items-center gap-3">
+              <span className="text-sm font-medium text-brand-100">
+                Hi, {user.full_name?.split(" ")[0] || "User"}
+              </span>
+              <Button
+                type="button"
+                variant="light"
+                onClick={handleLogout}
+                className="min-h-9 rounded-lg px-4 py-1.5 text-sm font-semibold"
+              >
+                Sign Out
+              </Button>
+            </div>
+          ) : (
+            <Button
+              as={Link}
+              to="/login"
+              variant={pathname === "/login" ? "mint" : "light"}
+              className="min-h-9 rounded-lg px-4 py-1.5 text-sm font-semibold"
+            >
+              Sign In
+            </Button>
+          )}
         </div>
 
         <button
@@ -66,7 +94,7 @@ export default function Navbar() {
           className="border-t border-white/15 bg-brand-800 md:hidden"
         >
           <Container className="flex flex-col gap-1 py-3">
-            {navLinks.map((link) => (
+            {visibleNavLinks.map((link) => (
               <Link
                 key={link.label}
                 to={link.to}
@@ -77,22 +105,35 @@ export default function Navbar() {
               </Link>
             ))}
             <div className="mt-2 flex flex-col gap-2 pt-2 border-t border-white/15">
-              <Button
-                as={Link}
-                to="/login"
-                variant={isAuthPage ? "mint" : "light"}
-                onClick={() => setOpen(false)}
-              >
-                Sign In
-              </Button>
-              <Button
-                as={Link}
-                to="/register"
-                variant="mint"
-                onClick={() => setOpen(false)}
-              >
-                Create Account
-              </Button>
+              {user ? (
+                <>
+                  <p className="px-3 py-1 text-sm font-medium text-brand-100">
+                    Signed in as {user.full_name}
+                  </p>
+                  <Button type="button" variant="light" onClick={handleLogout}>
+                    Sign Out
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button
+                    as={Link}
+                    to="/login"
+                    variant={isAuthPage ? "mint" : "light"}
+                    onClick={() => setOpen(false)}
+                  >
+                    Sign In
+                  </Button>
+                  <Button
+                    as={Link}
+                    to="/register"
+                    variant="mint"
+                    onClick={() => setOpen(false)}
+                  >
+                    Create Account
+                  </Button>
+                </>
+              )}
             </div>
           </Container>
         </div>

@@ -52,3 +52,20 @@ export async function createUser({
   );
   return result.rows[0];
 }
+
+export async function updateUserProfile(
+  id,
+  { fullName, gender, dateOfBirth, heightCm },
+) {
+  const result = await pool.query(
+    `UPDATE users
+     SET full_name = COALESCE($2, full_name),
+         gender = COALESCE($3, gender),
+         date_of_birth = COALESCE($4::date, date_of_birth),
+         height_cm = COALESCE($5, height_cm)
+     WHERE id = $1
+     RETURNING ${PUBLIC_COLUMNS}`,
+    [id, fullName ?? null, gender ?? null, dateOfBirth ?? null, heightCm ?? null],
+  );
+  return result.rows[0];
+}
