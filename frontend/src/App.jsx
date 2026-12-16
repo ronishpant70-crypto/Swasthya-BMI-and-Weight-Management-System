@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -7,21 +7,11 @@ import Register from "./pages/Register";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
 import Dashboard from "./pages/Dashboard";
-import { useAuth } from "./context/useAuth";
-
-function ProtectedDashboard() {
-  const { user, loading } = useAuth();
-
-  if (loading) {
-    return (
-      <div className="mx-auto max-w-6xl px-4 py-16 text-center text-sm text-slate-500 sm:px-6">
-        Checking your session...
-      </div>
-    );
-  }
-
-  return user ? <Dashboard /> : <Navigate to="/login" replace />;
-}
+import Students from "./pages/Students";
+import AdminUsers from "./pages/AdminUsers";
+import ProtectedRoute from "./routes/ProtectedRoute";
+import RoleRoute from "./routes/RoleRoute";
+import GuestRoute from "./routes/GuestRoute";
 
 function ScrollHandler() {
   const { pathname, hash } = useLocation();
@@ -47,9 +37,17 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/dashboard" element={<ProtectedDashboard />} />
+          <Route element={<GuestRoute />}>
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+          </Route>
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/students" element={<Students />} />
+            <Route element={<RoleRoute roles={["admin"]} />}>
+              <Route path="/admin" element={<AdminUsers />} />
+            </Route>
+          </Route>
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Terms />} />
           <Route path="*" element={<NotFound />} />

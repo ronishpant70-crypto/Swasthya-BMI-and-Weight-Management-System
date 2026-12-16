@@ -19,7 +19,12 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const isAuthPage = pathname === "/login" || pathname === "/register";
   const visibleNavLinks = user
-    ? [{ label: "Dashboard", to: "/dashboard" }, ...navLinks]
+    ? [
+        { label: "Dashboard", to: "/dashboard" },
+        { label: "Students", to: "/students" },
+        ...(user.role === "admin" ? [{ label: "Admin", to: "/admin" }] : []),
+        ...navLinks,
+      ]
     : navLinks;
 
   async function handleLogout() {
