@@ -4,20 +4,20 @@ import Button from "../ui/Button";
 
 export default function CallToAction() {
   return (
-    <section className="py-10 sm:py-14">
+    <section className="py-16 sm:py-20">
       <Container>
-        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-brand-700 px-6 py-8 text-white sm:flex-row sm:items-center sm:px-10 sm:py-10">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Ready to start your health journey?
-            </h2>
-            <p className="mt-1.5 text-sm text-brand-100">
-              Begin with a quick, private BMI check—no account required.
-            </p>
+        <div className="rounded-3xl bg-brand-600 px-6 py-12 text-center sm:px-12">
+          <h2 className="text-3xl font-bold text-white sm:text-4xl">
+            Ready to start your health journey?
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-brand-100">
+            Create an account to track your BMI, weight, and wellness progress.
+          </p>
+          <div className="mt-8 flex justify-center">
+            <Button as={Link} to="/register" variant="light">
+              Create an account
+            </Button>
           </div>
-          <Button as={Link} to="/register" variant="light" className="shrink-0">
-            Get Started <span aria-hidden="true">&rarr;</span>
-          </Button>
         </div>
       </Container>
     </section>
