@@ -26,12 +26,16 @@ export function validateRegister({
     errors.full_name = "Full name is required";
   } else if (full_name.trim().length < 2) {
     errors.full_name = "Full name must be at least 2 characters";
+  } else if (full_name.trim().length > 100) {
+    errors.full_name = "Full name must be at most 100 characters";
   }
 
   if (!email.trim()) {
     errors.email = "Email is required";
   } else if (!EMAIL_REGEX.test(email.trim())) {
     errors.email = "Enter a valid email address";
+  } else if (email.trim().length > 255) {
+    errors.email = "Email must be at most 255 characters";
   }
 
   if (password.length < 8) {
@@ -49,6 +53,25 @@ export function validateRegister({
   if (!agreeTerms) {
     errors.agreeTerms =
       "You must agree to the Terms & Conditions and Privacy Policy";
+  }
+
+  return errors;
+}
+
+export function validateStudent({ name, course }) {
+  const errors = {};
+  const normalizedName = typeof name === "string" ? name.trim() : "";
+  const normalizedCourse = typeof course === "string" ? course.trim() : "";
+
+  if (normalizedName.length < 2) {
+    errors.name = "Name must be at least 2 characters";
+  } else if (normalizedName.length > 100) {
+    errors.name = "Name must be at most 100 characters";
+  }
+  if (!normalizedCourse) {
+    errors.course = "Course is required";
+  } else if (normalizedCourse.length > 100) {
+    errors.course = "Course must be at most 100 characters";
   }
 
   return errors;

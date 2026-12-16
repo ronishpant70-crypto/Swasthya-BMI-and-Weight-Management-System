@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AuthContext } from "./authContextObject";
+import { getCurrentUser, logoutUser } from "../api/auth";
 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -10,14 +11,7 @@ export default function AuthProvider({ children }) {
 
     async function loadSession() {
       try {
-        const res = await fetch("/api/auth/me", {
-          credentials: "include",
-        });
-        if (!res.ok) {
-          if (!cancelled) setUser(null);
-          return;
-        }
-        const data = await res.json();
+        const data = await getCurrentUser();
         if (!cancelled) setUser(data.user ?? null);
       } catch {
         if (!cancelled) setUser(null);
@@ -34,17 +28,16 @@ export default function AuthProvider({ children }) {
 
   async function logout() {
     try {
-      await fetch("/api/auth/logout", {
-        method: "POST",
-        credentials: "include",
-      });
+      await logoutUser();
     } finally {
       setUser(null);
     }
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, setUser, logout }}>
+    <AuthContext.Provider
+      value={{ user, loading, setUser, logout, isAdmin: user?.role === "admin" }}
+    >
       {children}
     </AuthContext.Provider>
   );

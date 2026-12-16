@@ -5,6 +5,7 @@ import Alert from "../components/ui/Alert";
 import Button from "../components/ui/Button";
 import Input from "../components/ui/Input";
 import PasswordInput from "../components/ui/PasswordInput";
+import { registerUser } from "../api/auth";
 import { validateRegister } from "../utils/validators";
 
 export default function Register() {
@@ -46,36 +47,21 @@ export default function Register() {
 
     setSubmitting(true);
     try {
-      const response = await fetch("/api/auth/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({
-          full_name: form.full_name.trim(),
-          email: form.email.trim(),
-          password: form.password,
-        }),
+      await registerUser({
+        full_name: form.full_name.trim(),
+        email: form.email.trim(),
+        password: form.password,
       });
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        setStatus({
-          type: "error",
-          message: data.message || "Registration failed",
-        });
-        return;
-      }
 
       setStatus({
         type: "success",
         message: "Account created successfully! Redirecting to Sign In...",
       });
       setTimeout(() => navigate("/login"), 900);
-    } catch {
+    } catch (error) {
       setStatus({
         type: "error",
-        message:
-          "Unable to reach the server. Make sure the backend server is running.",
+        message: error.message || "Unable to register. Please try again.",
       });
     } finally {
       setSubmitting(false);
@@ -115,6 +101,8 @@ export default function Register() {
           autoComplete="name"
           enterKeyHint="next"
           required
+          minLength={2}
+          maxLength={100}
           value={form.full_name}
           onChange={handleChange}
           error={errors.full_name}
@@ -130,6 +118,7 @@ export default function Register() {
           spellCheck={false}
           enterKeyHint="next"
           required
+          maxLength={255}
           value={form.email}
           onChange={handleChange}
           error={errors.email}
@@ -143,6 +132,8 @@ export default function Register() {
           autoComplete="new-password"
           enterKeyHint="next"
           required
+          minLength={8}
+          maxLength={72}
           value={form.password}
           onChange={handleChange}
           error={errors.password}

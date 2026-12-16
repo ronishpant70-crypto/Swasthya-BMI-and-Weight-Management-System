@@ -5,6 +5,7 @@ import Alert from "../components/ui/Alert";
 import Button from "../components/ui/Button";
 import Input from "../components/ui/Input";
 import PasswordInput from "../components/ui/PasswordInput";
+import { loginUser } from "../api/auth";
 import { useAuth } from "../context/useAuth";
 import { validateLogin } from "../utils/validators";
 
@@ -38,24 +39,10 @@ export default function Login() {
 
     setSubmitting(true);
     try {
-      const response = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({
-          email: form.email.trim(),
-          password: form.password,
-        }),
+      const data = await loginUser({
+        email: form.email.trim(),
+        password: form.password,
       });
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        setStatus({
-          type: "error",
-          message: data.message || "Invalid email or password",
-        });
-        return;
-      }
 
       setUser(data.user ?? null);
       setStatus({
@@ -63,11 +50,10 @@ export default function Login() {
         message: `Welcome back, ${data.user?.full_name || "User"}!`,
       });
       setTimeout(() => navigate("/dashboard"), 700);
-    } catch {
+    } catch (error) {
       setStatus({
         type: "error",
-        message:
-          "Unable to reach the server. Make sure the backend server is running.",
+        message: error.message || "Unable to sign in. Please try again.",
       });
     } finally {
       setSubmitting(false);
@@ -108,6 +94,7 @@ export default function Login() {
           spellCheck={false}
           enterKeyHint="next"
           required
+          maxLength={255}
           value={form.email}
           onChange={handleChange}
           error={errors.email}
@@ -129,6 +116,7 @@ export default function Login() {
           autoComplete="current-password"
           enterKeyHint="done"
           required
+          maxLength={72}
           value={form.password}
           onChange={handleChange}
           error={errors.password}
