@@ -10,15 +10,19 @@ import {
   createHealthTipsTable,
   seedHealthTips,
 } from "../models/healthTipModel.js";
+import { createStudentsTable } from "../models/studentModel.js";
+import { seedAdmin } from "./seedAdmin.js";
 
 export async function initDb() {
   await ensureDatabase();
   await testConnection();
   await createUsersTable();
+  await seedAdmin();
   await createBmiCategoriesTable();
   await seedBmiCategories();
   await createWeightRecordsTable();
   await createGoalsTable();
   await createHealthTipsTable();
   await seedHealthTips();
+  await createStudentsTable();
 }

@@ -10,6 +10,7 @@ import authRoutes from "./src/routes/authRoutes.js";
 import weightRoutes from "./src/routes/weightRoutes.js";
 import goalRoutes from "./src/routes/goalRoutes.js";
 import wellnessRoutes from "./src/routes/wellnessRoutes.js";
+import studentRoutes from "./src/routes/studentRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -43,6 +44,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/weights", weightRoutes);
 app.use("/api/goals", goalRoutes);
 app.use("/api", wellnessRoutes);
+app.use("/api/students", studentRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

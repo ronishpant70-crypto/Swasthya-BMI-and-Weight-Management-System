@@ -54,8 +54,14 @@ export function validateRegister(body) {
   if (fullName.trim().length < 2) {
     return "Full name must be at least 2 characters";
   }
+  if (fullName.trim().length > 100) {
+    return "Full name must be at most 100 characters";
+  }
   if (!EMAIL_REGEX.test(email.trim())) {
     return "Email is not valid";
+  }
+  if (email.trim().length > 255) {
+    return "Email must be at most 255 characters";
   }
   if (password.length < 8) {
     return "Password must be at least 8 characters";
@@ -65,6 +71,23 @@ export function validateRegister(body) {
   }
 
   return validateProfileFields(body ?? {});
+}
+
+export function validateStudent(body) {
+  const { name, course } = body ?? {};
+  if (typeof name !== "string" || name.trim().length < 2) {
+    return "Student name must be at least 2 characters";
+  }
+  if (name.trim().length > 100) {
+    return "Student name must be at most 100 characters";
+  }
+  if (typeof course !== "string" || !course.trim()) {
+    return "Course is required";
+  }
+  if (course.trim().length > 100) {
+    return "Course must be at most 100 characters";
+  }
+  return null;
 }
 
 export function validateProfileUpdate(body) {
@@ -87,6 +110,15 @@ export function validateLogin(body) {
     !password
   ) {
     return "Email and password are required";
+  }
+  if (!EMAIL_REGEX.test(email.trim())) {
+    return "Email is not valid";
+  }
+  if (email.trim().length > 255) {
+    return "Email must be at most 255 characters";
+  }
+  if (password.length > 72) {
+    return "Password must be at most 72 characters";
   }
   return null;
 }
