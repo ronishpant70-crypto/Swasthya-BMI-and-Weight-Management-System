@@ -69,3 +69,17 @@ export async function updateUserProfile(
   );
   return result.rows[0];
 }
+
+export async function upsertAdmin(fullName, email, passwordHash) {
+  const result = await pool.query(
+    `INSERT INTO users (full_name, email, password_hash, role)
+     VALUES ($1, $2, $3, 'admin')
+     ON CONFLICT (email) DO UPDATE
+       SET full_name = EXCLUDED.full_name,
+           password_hash = EXCLUDED.password_hash,
+           role = 'admin'
+     RETURNING ${PUBLIC_COLUMNS}`,
+    [fullName, email, passwordHash],
+  );
+  return result.rows[0];
+}
