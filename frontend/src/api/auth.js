@@ -12,3 +12,6 @@ export function logoutUser() {
 export function getCurrentUser() {
   return api("/auth/me");
 }
+export function updateProfile(details) {
+  return api("/auth/profile", { method: "PATCH", body: details });
+}

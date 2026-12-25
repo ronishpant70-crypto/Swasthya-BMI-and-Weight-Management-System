@@ -19,6 +19,7 @@ export function validateRegister({
   password,
   confirmPassword,
   agreeTerms,
+  avatar,
 }) {
   const errors = {};
 
@@ -53,6 +54,14 @@ export function validateRegister({
   if (!agreeTerms) {
     errors.agreeTerms =
       "You must agree to the Terms & Conditions and Privacy Policy";
+  }
+
+  if (!avatar) {
+    errors.avatar = "A profile picture is required";
+  } else if (!['image/jpeg', 'image/png', 'image/webp'].includes(avatar.type)) {
+    errors.avatar = "Choose a JPG, PNG or WebP image";
+  } else if (avatar.size > 2 * 1024 * 1024) {
+    errors.avatar = "The image must be 2 MB or smaller";
   }
 
   return errors;

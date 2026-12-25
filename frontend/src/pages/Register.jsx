@@ -16,6 +16,7 @@ export default function Register() {
     password: "",
     confirmPassword: "",
     agreeTerms: false,
+    avatar: null,
   });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ type: "", message: "" });
@@ -47,11 +48,12 @@ export default function Register() {
 
     setSubmitting(true);
     try {
-      await registerUser({
-        full_name: form.full_name.trim(),
-        email: form.email.trim(),
-        password: form.password,
-      });
+      const registration = new FormData();
+      registration.append("full_name", form.full_name.trim());
+      registration.append("email", form.email.trim());
+      registration.append("password", form.password);
+      registration.append("avatar", form.avatar);
+      await registerUser(registration);
 
       setStatus({
         type: "success",
@@ -123,6 +125,29 @@ export default function Register() {
           onChange={handleChange}
           error={errors.email}
         />
+
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="avatar" className="text-sm font-semibold text-slate-300">
+            Profile picture <span className="text-brand-500">(required)</span>
+          </label>
+          <input
+            id="avatar"
+            name="avatar"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            required
+            aria-invalid={errors.avatar ? "true" : "false"}
+            aria-describedby={errors.avatar ? "avatar-error" : "avatar-help"}
+            onChange={(event) => {
+              setForm((current) => ({ ...current, avatar: event.target.files?.[0] || null }));
+              if (errors.avatar) setErrors((current) => ({ ...current, avatar: "" }));
+            }}
+            className="w-full rounded-lg border border-slate-700 bg-slate-900 p-2.5 text-sm text-slate-300 file:mr-3 file:rounded-md file:border-0 file:bg-brand-100 file:px-3 file:py-2 file:font-semibold file:text-slate-100"
+          />
+          <p id={errors.avatar ? "avatar-error" : "avatar-help"} className={`text-xs ${errors.avatar ? "text-red-400" : "text-slate-400"}`}>
+            {errors.avatar || "JPG, PNG or WebP, up to 2 MB."}
+          </p>
+        </div>
 
         <PasswordInput
           id="password"
