@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "Swasthya Sprint 5 API",
+    "description": "Postman requests and response checks for Swasthya's public, user, and admin APIs. Choose an image file for the avatar form-data requests before sending them.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "userEmail", "value": "sprint5-user@example.com" },
+    { "key": "userPassword", "value": "HealthTrack!23" },
+    { "key": "adminEmail", "value": "" },
+    { "key": "adminPassword", "value": "" },
+    { "key": "studentId", "value": "1" },
+    { "key": "weightId", "value": "" },
+    { "key": "goalId", "value": "" },
+    { "key": "healthTipId", "value": "" },
+    { "key": "avatarPath", "value": "" },
+    { "key": "categoryId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Public and wellness",
+      "item": [
+        { "name": "Root", "request": { "method": "GET", "url": "{{baseUrl}}/" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('root is available', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "Health check", "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('health check succeeds', () => pm.response.to.have.status(200));", "pm.test('database status is included', () => pm.expect(pm.response.json()).to.have.property('database'));" ] } }] },
+        { "name": "About", "request": { "method": "GET", "url": "{{baseUrl}}/api/about" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('about endpoint succeeds', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "List BMI categories", "request": { "method": "GET", "url": "{{baseUrl}}/api/bmi-categories" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('categories are returned', () => pm.response.to.have.status(200));", "const body = pm.response.json();", "if (body.categories?.[0]) pm.environment.set('categoryId', body.categories[0].id);"] } }] },
+        { "name": "List health tips", "request": { "method": "GET", "url": "{{baseUrl}}/api/health-tips" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('health tips are returned', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "List health tips by BMI category", "request": { "method": "GET", "url": "{{baseUrl}}/api/health-tips?categoryId={{categoryId}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('filtered health tips are returned', () => pm.response.to.have.status(200));"] } }] }
+      ]
+    },
+    {
+      "name": "User account and avatar",
+      "item": [
+        {
+          "name": "Register user (select avatar image)",
+          "request": {
+            "method": "POST",
+            "body": { "mode": "formdata", "formdata": [
+              { "key": "full_name", "value": "Sprint Five User", "type": "text" },
+              { "key": "email", "value": "{{userEmail}}", "type": "text" },
+              { "key": "password", "value": "{{userPassword}}", "type": "text" },
+              { "key": "avatar", "type": "file", "src": "" }
+            ] },
+            "url": "{{baseUrl}}/api/auth/register"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('registration succeeds with profile picture', () => pm.response.to.have.status(201));", "pm.test('registered user has avatar path', () => pm.expect(pm.response.json().user.avatar_path).to.be.a('string'));", "pm.environment.set('avatarPath', pm.response.json().user.avatar_path);"] } }]
+        },
+        { "name": "Login user", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}" }, "url": "{{baseUrl}}/api/auth/login" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('user login succeeds', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "Get current user", "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('current user is returned', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "Update profile details", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"height_cm\": 170,\n  \"gender\": \"other\"\n}" }, "url": "{{baseUrl}}/api/auth/profile" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('profile update succeeds', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "Replace profile picture (select image)", "request": { "method": "PUT", "body": { "mode": "formdata", "formdata": [{ "key": "avatar", "type": "file", "src": "" }] }, "url": "{{baseUrl}}/api/profile/avatar" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('avatar upload succeeds', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "User cannot remove required profile picture", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/profile/avatar" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('user avatar removal is rejected', () => pm.response.to.have.status(400));"] } }] }
+      ]
+    },
+    {
+      "name": "User weight and goal CRUD",
+      "item": [
+        { "name": "List my weight records", "request": { "method": "GET", "url": "{{baseUrl}}/api/weights" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('weight records are returned', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "Create weight record", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"weight_kg\": 70,\n  \"height_cm\": 170,\n  \"record_date\": \"2026-01-01\",\n  \"note\": \"Postman test entry\"\n}" }, "url": "{{baseUrl}}/api/weights" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('weight record is created', () => pm.response.to.have.status(201));", "pm.environment.set('weightId', pm.response.json().record.id);"] } }] },
+        { "name": "Update weight record", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"weight_kg\": 69.5,\n  \"height_cm\": 170,\n  \"record_date\": \"2026-01-01\",\n  \"note\": \"Updated Postman test entry\"\n}" }, "url": "{{baseUrl}}/api/weights/{{weightId}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('weight record is updated', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "Delete weight record", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/weights/{{weightId}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('weight record is deleted', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "List my goals", "request": { "method": "GET", "url": "{{baseUrl}}/api/goals" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('goals are returned', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "Create goal", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"target_weight_kg\": 65,\n  \"start_date\": \"2026-01-01\",\n  \"target_date\": \"2026-06-01\"\n}" }, "url": "{{baseUrl}}/api/goals" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('goal is created', () => pm.response.to.have.status(201));", "pm.environment.set('goalId', pm.response.json().goal.id);"] } }] },
+        { "name": "Update goal", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"target_weight_kg\": 64,\n  \"start_date\": \"2026-01-01\",\n  \"target_date\": \"2026-07-01\"\n}" }, "url": "{{baseUrl}}/api/goals/{{goalId}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('goal is updated', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "Delete goal", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/goals/{{goalId}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('goal is deleted', () => pm.response.to.have.status(200));"] } }] }
+      ]
+    },
+    {
+      "name": "Admin CRUD",
+      "item": [
+        { "name": "Login admin", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}" }, "url": "{{baseUrl}}/api/auth/login" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('admin login succeeds', () => pm.response.to.have.status(200));", "pm.test('signed-in account is an admin', () => pm.expect(pm.response.json().user.role).to.eql('admin'));"] } }] },
+        { "name": "Serve uploaded avatar", "request": { "method": "GET", "url": "{{baseUrl}}/uploads/{{avatarPath}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('uploaded avatar is served', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "Remove optional admin picture", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/profile/avatar" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('admin avatar can be removed', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "List students", "request": { "method": "GET", "url": "{{baseUrl}}/api/students" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('student records are returned', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "Get student", "request": { "method": "GET", "url": "{{baseUrl}}/api/students/{{studentId}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('student record is returned', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "Create student", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Sprint Five Student\",\n  \"course\": \"Health Science\"\n}" }, "url": "{{baseUrl}}/api/students" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('student is created', () => pm.response.to.have.status(201));", "pm.environment.set('studentId', pm.response.json().id);"] } }] },
+        { "name": "Update student", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Sprint Five Student Updated\",\n  \"course\": \"Health Science\"\n}" }, "url": "{{baseUrl}}/api/students/{{studentId}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('student is updated', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "Delete student", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/students/{{studentId}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('student is deleted', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "Create health tip", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"category_id\": {{categoryId}},\n  \"tip_title\": \"Sprint 5 hydration reminder\",\n  \"tip_text\": \"Keep water nearby and drink regularly throughout the day.\"\n}" }, "url": "{{baseUrl}}/api/health-tips" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('health tip is created', () => pm.response.to.have.status(201));", "pm.environment.set('healthTipId', pm.response.json().tip.id);"] } }] },
+        { "name": "Update health tip", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"category_id\": {{categoryId}},\n  \"tip_title\": \"Updated hydration reminder\",\n  \"tip_text\": \"Drink water regularly and keep a bottle within reach.\"\n}" }, "url": "{{baseUrl}}/api/health-tips/{{healthTipId}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('health tip is updated', () => pm.response.to.have.status(200));"] } }] },
+        { "name": "Delete health tip", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/health-tips/{{healthTipId}}" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('health tip is deleted', () => pm.response.to.have.status(200));"] } }] }
+      ]
+    },
+    {
+      "name": "Session end",
+      "item": [
+        { "name": "Logout", "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/logout" }, "event": [{ "listen": "test", "script": { "exec": ["pm.test('logout succeeds', () => pm.response.to.have.status(200));"] } }] }
+      ]
+    }
+  ]
+}

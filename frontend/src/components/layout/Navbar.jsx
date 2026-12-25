@@ -21,6 +21,8 @@ export default function Navbar() {
   const visibleNavLinks = user
     ? [
         { label: "Dashboard", to: "/dashboard" },
+        { label: "Profile", to: "/profile" },
+        { label: "Weight progress", to: "/progress" },
         { label: "Students", to: "/students" },
         ...(user.role === "admin" ? [{ label: "Admin", to: "/admin" }] : []),
         ...navLinks,

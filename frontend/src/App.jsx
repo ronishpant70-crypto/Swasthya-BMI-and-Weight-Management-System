@@ -8,10 +8,12 @@ import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
 import Dashboard from "./pages/Dashboard";
 import Students from "./pages/Students";
-import AdminUsers from "./pages/AdminUsers";
+import AdminDashboard from "./pages/AdminDashboard";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import RoleRoute from "./routes/RoleRoute";
 import GuestRoute from "./routes/GuestRoute";
+import Profile from "./pages/Profile";
+import Progress from "./pages/Progress";
 
 function ScrollHandler() {
   const { pathname, hash } = useLocation();
@@ -43,9 +45,11 @@ export default function App() {
           </Route>
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/progress" element={<Progress />} />
             <Route path="/students" element={<Students />} />
             <Route element={<RoleRoute roles={["admin"]} />}>
-              <Route path="/admin" element={<AdminUsers />} />
+              <Route path="/admin" element={<AdminDashboard />} />
             </Route>
           </Route>
           <Route path="/terms" element={<Terms />} />
