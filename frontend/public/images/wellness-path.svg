@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="110" y1="28" x2="1075" y2="488" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18181b"/>
+      <stop offset="1" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="192" y1="362" x2="947" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fb923c" stop-opacity=".35"/>
+      <stop offset=".5" stop-color="#f97316"/>
+      <stop offset="1" stop-color="#fdba74"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="#fff" stroke-opacity=".045"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="520" rx="28" fill="url(#bg)"/>
+  <rect width="1200" height="520" rx="28" fill="url(#grid)"/>
+  <circle cx="969" cy="106" r="73" fill="#f97316" fill-opacity=".08"/>
+  <circle cx="969" cy="106" r="48" stroke="#fb923c" stroke-opacity=".2"/>
+  <path d="M72 393c124 10 153-118 271-104 112 13 107 105 213 75 109-31 128-168 244-159 103 8 139 83 213 24 30-24 52-54 84-89" stroke="#3f3f46" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 13"/>
+  <path d="M72 393c124 10 153-118 271-104 112 13 107 105 213 75 109-31 128-168 244-159 103 8 139 83 213 24 30-24 52-54 84-89" stroke="url(#trail)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="343" cy="289" r="13" fill="#18181b" stroke="#fb923c" stroke-width="4"/>
+  <circle cx="556" cy="364" r="13" fill="#18181b" stroke="#fb923c" stroke-width="4"/>
+  <circle cx="800" cy="205" r="13" fill="#18181b" stroke="#fb923c" stroke-width="4"/>
+  <circle cx="1097" cy="140" r="19" fill="#f97316" fill-opacity=".15"/>
+  <circle cx="1097" cy="140" r="7" fill="#fb923c"/>
+  <path d="M101 95h155M101 118h89" stroke="#71717a" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1060 385h76M1060 407h48" stroke="#71717a" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M188 462h79m-39-39v79" stroke="#f97316" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+  <path d="M942 305h39l15-27 21 53 18-35 11 9h45" stroke="#fda66b" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

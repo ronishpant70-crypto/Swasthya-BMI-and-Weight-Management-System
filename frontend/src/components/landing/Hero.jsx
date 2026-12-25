@@ -34,6 +34,11 @@ export default function Hero() {
         </div>
 
         <div className="lg:col-span-6">
+          <img
+            src="/images/wellness-path.svg"
+            alt="A personal wellness path with steady progress markers"
+            className="mb-4 h-32 w-full rounded-2xl border border-slate-800 object-cover sm:h-40"
+          />
           <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-sm">
             <div className="flex items-start justify-between gap-4">
               <div>
