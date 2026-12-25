@@ -53,6 +53,26 @@ export async function createWeightRecord({
   return result.rows[0];
 }
 
+export async function updateWeightRecord({
+  recordId,
+  userId,
+  categoryId,
+  weightKg,
+  bmiValue,
+  note = null,
+  recordDate,
+}) {
+  const result = await pool.query(
+    `UPDATE weight_records
+     SET category_id = $3, weight_kg = $4, bmi_value = $5,
+         note = $6, record_date = COALESCE($7::date, record_date)
+     WHERE id = $1 AND user_id = $2
+     RETURNING id, user_id, category_id, weight_kg, bmi_value, note, record_date, created_at`,
+    [recordId, userId, categoryId, weightKg, bmiValue, note, recordDate || null],
+  );
+  return result.rows[0];
+}
+
 export async function deleteWeightRecord(recordId, userId) {
   const result = await pool.query(
     "DELETE FROM weight_records WHERE id = $1 AND user_id = $2 RETURNING id",
