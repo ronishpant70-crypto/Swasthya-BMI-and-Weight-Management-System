@@ -17,10 +17,15 @@ import {
   findById,
   updateUserProfile,
 } from "../models/userModel.js";
+import { removeUpload } from "../utils/files.js";
 
 export async function register(req, res) {
+  if (!req.file) {
+    throw new AppError("A profile picture is required", 400);
+  }
   const error = validateRegister(req.body);
   if (error) {
+    await removeUpload(`avatars/${req.file.filename}`);
     throw new AppError(error, 400);
   }
 
@@ -39,18 +44,26 @@ export async function register(req, res) {
 
   const existing = await findByEmail(email);
   if (existing) {
+    await removeUpload(`avatars/${req.file.filename}`);
     throw new AppError("Email already registered", 409);
   }
 
   const passwordHash = await bcrypt.hash(req.body.password, 10);
-  const user = await createUser({
-    fullName,
-    email,
-    passwordHash,
-    gender,
-    dateOfBirth,
-    heightCm,
-  });
+  let user;
+  try {
+    user = await createUser({
+      fullName,
+      email,
+      passwordHash,
+      gender,
+      dateOfBirth,
+      heightCm,
+      avatarPath: `avatars/${req.file.filename}`,
+    });
+  } catch (error) {
+    await removeUpload(`avatars/${req.file.filename}`);
+    throw error;
+  }
 
   res.status(201).json({ message: "Registered successfully", user });
 }
@@ -82,6 +95,7 @@ export async function login(req, res) {
       gender: user.gender,
       date_of_birth: user.date_of_birth,
       height_cm: user.height_cm,
+      avatar_path: user.avatar_path,
       role: user.role,
       created_at: user.created_at,
     },

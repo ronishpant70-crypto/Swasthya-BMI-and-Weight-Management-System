@@ -11,6 +11,8 @@ import weightRoutes from "./src/routes/weightRoutes.js";
 import goalRoutes from "./src/routes/goalRoutes.js";
 import wellnessRoutes from "./src/routes/wellnessRoutes.js";
 import studentRoutes from "./src/routes/studentRoutes.js";
+import profileRoutes from "./src/routes/profileRoutes.js";
+import { UPLOAD_ROOT } from "./src/config/paths.js";
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -18,6 +20,7 @@ const PORT = process.env.PORT || 8000;
 app.use(express.json());
 app.use(cookieParser());
 app.use(logger);
+app.use("/uploads", express.static(UPLOAD_ROOT, { maxAge: "7d" }));
 
 app.get("/", (req, res) => {
   res.send("Swasthya backend says hello");
@@ -45,6 +48,7 @@ app.use("/api/weights", weightRoutes);
 app.use("/api/goals", goalRoutes);
 app.use("/api", wellnessRoutes);
 app.use("/api/students", studentRoutes);
+app.use("/api/profile", profileRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

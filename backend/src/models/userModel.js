@@ -11,15 +11,17 @@ export async function createUsersTable() {
         CHECK (gender IN ('male', 'female', 'other')),
       date_of_birth DATE,
       height_cm DECIMAL(5, 2),
+      avatar_path TEXT,
       role VARCHAR(20) NOT NULL DEFAULT 'user'
         CHECK (role IN ('admin', 'user')),
       created_at TIMESTAMP NOT NULL DEFAULT NOW()
     )
   `);
+  await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_path TEXT");
 }
 
 const PUBLIC_COLUMNS =
-  "id, full_name, email, gender, date_of_birth, height_cm, role, created_at";
+  "id, full_name, email, gender, date_of_birth, height_cm, avatar_path, role, created_at";
 
 export async function findByEmail(email) {
   const result = await pool.query("SELECT * FROM users WHERE email = $1", [
@@ -43,12 +45,21 @@ export async function createUser({
   gender = null,
   dateOfBirth = null,
   heightCm = null,
+  avatarPath,
 }) {
   const result = await pool.query(
-    `INSERT INTO users (full_name, email, password_hash, gender, date_of_birth, height_cm)
-     VALUES ($1, $2, $3, $4, $5, $6)
+    `INSERT INTO users (full_name, email, password_hash, gender, date_of_birth, height_cm, avatar_path)
+     VALUES ($1, $2, $3, $4, $5, $6, $7)
      RETURNING ${PUBLIC_COLUMNS}`,
-    [fullName, email, passwordHash, gender, dateOfBirth, heightCm],
+    [fullName, email, passwordHash, gender, dateOfBirth, heightCm, avatarPath],
+  );
+  return result.rows[0];
+}
+
+export async function setAvatar(id, avatarPath) {
+  const result = await pool.query(
+    `UPDATE users SET avatar_path = $2 WHERE id = $1 RETURNING ${PUBLIC_COLUMNS}`,
+    [id, avatarPath],
   );
   return result.rows[0];
 }
