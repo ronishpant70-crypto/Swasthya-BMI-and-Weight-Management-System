@@ -134,3 +134,32 @@ export async function getHealthTips(categoryId = null) {
   );
   return result.rows;
 }
+
+export async function createHealthTip({ categoryId, title, text }) {
+  const result = await pool.query(
+    `INSERT INTO health_tips (category_id, tip_title, tip_text)
+     VALUES ($1, $2, $3)
+     RETURNING id, category_id, tip_title, tip_text, created_at`,
+    [categoryId || null, title, text],
+  );
+  return result.rows[0];
+}
+
+export async function updateHealthTip(id, { categoryId, title, text }) {
+  const result = await pool.query(
+    `UPDATE health_tips
+     SET category_id = $2, tip_title = $3, tip_text = $4
+     WHERE id = $1
+     RETURNING id, category_id, tip_title, tip_text, created_at`,
+    [id, categoryId || null, title, text],
+  );
+  return result.rows[0];
+}
+
+export async function deleteHealthTip(id) {
+  const result = await pool.query(
+    "DELETE FROM health_tips WHERE id = $1 RETURNING id",
+    [id],
+  );
+  return result.rows[0];
+}
