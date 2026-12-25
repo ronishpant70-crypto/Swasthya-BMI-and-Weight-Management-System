@@ -14,11 +14,6 @@ export default function Hero() {
     <section id="top" className="bg-white py-12 sm:py-16 lg:py-20">
       <Container className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-[11px] font-bold tracking-wider uppercase text-brand-700">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-600" aria-hidden="true" />
-            Simple Biometric Health Platform
-          </div>
-
           <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
             Take Control of Your Weight &amp; Wellness
           </h1>
