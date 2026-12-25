@@ -10,7 +10,7 @@ import {
   createHealthTipsTable,
   seedHealthTips,
 } from "../models/healthTipModel.js";
-import { createStudentsTable } from "../models/studentModel.js";
+import { createUserRecordsTable } from "../models/userRecordModel.js";
 import { seedAdmin } from "./seedAdmin.js";
 
 export async function initDb() {
@@ -24,5 +24,5 @@ export async function initDb() {
   await createGoalsTable();
   await createHealthTipsTable();
   await seedHealthTips();
-  await createStudentsTable();
+  await createUserRecordsTable();
 }

@@ -3,8 +3,8 @@ import Card from "../ui/Card";
 import Input from "../ui/Input";
 import Button from "../ui/Button";
 import Alert from "../ui/Alert";
-import { validateStudent } from "../../utils/validators";
-export default function StudentForm({
+import { validateUserRecord } from "../../utils/validators";
+export default function UserRecordForm({
   initial,
   title,
   submitLabel,
@@ -13,7 +13,7 @@ export default function StudentForm({
 }) {
   const [form, setForm] = useState({
     name: initial?.name ?? "",
-    course: initial?.course ?? "",
+    plan: initial?.plan ?? "",
   });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
@@ -28,12 +28,12 @@ export default function StudentForm({
   async function handleSubmit(e) {
     e.preventDefault();
     setServerError("");
-    const nextErrors = validateStudent(form);
+    const nextErrors = validateUserRecord(form);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
     setSubmitting(true);
     try {
-      await onSubmit({ name: form.name.trim(), course: form.course.trim() });
+      await onSubmit({ name: form.name.trim(), plan: form.plan.trim() });
     } catch (error) {
       setServerError(error.message);
     } finally {
@@ -50,10 +50,10 @@ export default function StudentForm({
       >
         <Alert>{serverError}</Alert>
         <Input
-          id="student-name"
+          id="user-record-name"
           name="name"
           label="Name"
-          placeholder="Student name"
+          placeholder="User name"
           minLength={2}
           maxLength={100}
           required
@@ -62,15 +62,15 @@ export default function StudentForm({
           error={errors.name}
         />
         <Input
-          id="student-course"
-          name="course"
-          label="Course"
-          placeholder="For example Computing"
+          id="user-record-plan"
+          name="plan"
+          label="Plan"
+          placeholder="For example Active or Balanced"
           maxLength={100}
           required
-          value={form.course}
+          value={form.plan}
           onChange={handleChange}
-          error={errors.course}
+          error={errors.plan}
         />
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button type="submit" disabled={submitting}>

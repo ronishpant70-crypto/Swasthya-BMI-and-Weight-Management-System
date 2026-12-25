@@ -73,19 +73,19 @@ export function validateRegister(body) {
   return validateProfileFields(body ?? {});
 }
 
-export function validateStudent(body) {
-  const { name, course } = body ?? {};
+export function validateUserRecord(body) {
+  const { name, plan } = body ?? {};
   if (typeof name !== "string" || name.trim().length < 2) {
-    return "Student name must be at least 2 characters";
+    return "User name must be at least 2 characters";
   }
   if (name.trim().length > 100) {
-    return "Student name must be at most 100 characters";
+    return "User name must be at most 100 characters";
   }
-  if (typeof course !== "string" || !course.trim()) {
-    return "Course is required";
+  if (typeof plan !== "string" || !plan.trim()) {
+    return "Plan is required";
   }
-  if (course.trim().length > 100) {
-    return "Course must be at most 100 characters";
+  if (plan.trim().length > 100) {
+    return "Plan must be at most 100 characters";
   }
   return null;
 }

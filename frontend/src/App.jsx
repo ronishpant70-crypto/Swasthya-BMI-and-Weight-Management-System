@@ -7,7 +7,7 @@ import Register from "./pages/Register";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
 import Dashboard from "./pages/Dashboard";
-import Students from "./pages/Students";
+import Users from "./pages/Users";
 import AdminDashboard from "./pages/AdminDashboard";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import RoleRoute from "./routes/RoleRoute";
@@ -47,7 +47,7 @@ export default function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/progress" element={<Progress />} />
-            <Route path="/students" element={<Students />} />
+            <Route path="/users" element={<Users />} />
             <Route element={<RoleRoute roles={["admin"]} />}>
               <Route path="/admin" element={<AdminDashboard />} />
             </Route>

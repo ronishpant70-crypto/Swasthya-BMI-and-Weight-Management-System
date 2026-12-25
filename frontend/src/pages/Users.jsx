@@ -3,20 +3,20 @@ import Container from "../components/layout/Container";
 import Alert from "../components/ui/Alert";
 import Button from "../components/ui/Button";
 import Input from "../components/ui/Input";
-import StudentCard from "../components/students/StudentCard";
-import StudentForm from "../components/students/StudentForm";
+import UserRecordCard from "../components/userRecords/UserRecordCard";
+import UserRecordForm from "../components/userRecords/UserRecordForm";
 import { useDebounce } from "../hooks/useDebounce";
 import { useAuth } from "../hooks/useAuth";
 import {
-  createStudent,
-  deleteStudent,
-  getStudents,
-  updateStudent,
-} from "../api/student";
+  createUserRecord,
+  deleteUserRecord,
+  getUserRecords,
+  updateUserRecord,
+} from "../api/userRecord";
 
-export default function Students() {
+export default function Users() {
   const { isAdmin } = useAuth();
-  const [students, setStudents] = useState([]);
+  const [userRecords, setUserRecords] = useState([]);
   const [loadedSearch, setLoadedSearch] = useState(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -26,10 +26,10 @@ export default function Students() {
 
   useEffect(() => {
     let ignore = false;
-    getStudents(debouncedSearch.trim())
+    getUserRecords(debouncedSearch.trim())
       .then((data) => {
         if (!ignore) {
-          setStudents(data);
+          setUserRecords(data);
           setError("");
         }
       })
@@ -44,37 +44,37 @@ export default function Students() {
     };
   }, [debouncedSearch]);
 
-  function openForm(student = {}) {
+  function openForm(userRecord = {}) {
     setNotice("");
     setError("");
-    setEditing(student);
+    setEditing(userRecord);
   }
 
   async function handleCreate(data) {
-    const created = await createStudent(data);
-    setStudents((current) => [...current, created]);
+    const created = await createUserRecord(data);
+    setUserRecords((current) => [...current, created]);
     setEditing(null);
-    setNotice("Student added successfully.");
+    setNotice("User added successfully.");
     setError("");
   }
 
   async function handleUpdate(data) {
-    const updated = await updateStudent(editing.id, data);
-    setStudents((current) =>
-      current.map((student) => (student.id === updated.id ? updated : student)),
+    const updated = await updateUserRecord(editing.id, data);
+    setUserRecords((current) =>
+      current.map((userRecord) => (userRecord.id === updated.id ? updated : userRecord)),
     );
     setEditing(null);
-    setNotice("Student updated successfully.");
+    setNotice("User updated successfully.");
     setError("");
   }
 
-  const handleDelete = useCallback(async (student) => {
+  const handleDelete = useCallback(async (userRecord) => {
     setNotice("");
     setError("");
     try {
-      await deleteStudent(student.id);
-      setStudents((current) => current.filter((item) => item.id !== student.id));
-      setNotice("Student deleted successfully.");
+      await deleteUserRecord(userRecord.id);
+      setUserRecords((current) => current.filter((item) => item.id !== userRecord.id));
+      setNotice("User deleted successfully.");
     } catch (err) {
       setError(err.message);
     }
@@ -91,15 +91,15 @@ export default function Students() {
             Record management
           </p>
           <h1 className="mt-2 text-3xl font-extrabold text-slate-100">
-            Students
+            Users
           </h1>
           <p className="mt-2 text-slate-300">
-            Browse and search student records. Admins can add, edit, and delete.
+            Browse and search user records. Admins can add, edit, and delete.
           </p>
         </div>
         {isAdmin && (
           <Button className="w-full sm:w-auto" onClick={() => openForm()}>
-            Add student
+            Add user
           </Button>
         )}
       </div>
@@ -108,37 +108,37 @@ export default function Students() {
         <Alert type="success">{notice}</Alert>
         <Alert>{error}</Alert>
         {isAdmin && editing && (
-          <StudentForm
+          <UserRecordForm
             key={editing.id ?? "new"}
             initial={isEditingExisting ? editing : null}
-            title={isEditingExisting ? "Edit student" : "Add a student"}
-            submitLabel={isEditingExisting ? "Save changes" : "Add student"}
+            title={isEditingExisting ? "Edit user" : "Add a user"}
+            submitLabel={isEditingExisting ? "Save changes" : "Add user"}
             onSubmit={isEditingExisting ? handleUpdate : handleCreate}
             onCancel={() => setEditing(null)}
           />
         )}
         <Input
-          id="student-search"
+          id="user-search"
           type="search"
           label="Search by name"
-          placeholder="Type a student name"
+          placeholder="Type a user name"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
       </div>
 
       <div className="mt-6">
-        {loading && <p className="text-slate-300">Loading students...</p>}
-        {!loading && !error && students.length === 0 && (
+        {loading && <p className="text-slate-300">Loading user records...</p>}
+        {!loading && !error && userRecords.length === 0 && (
           <p className="rounded-xl border border-dashed border-slate-700 p-6 text-center text-slate-300">
-            No students found. {isAdmin && "Add the first student to get started."}
+            No users found. {isAdmin && "Add the first user to get started."}
           </p>
         )}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {students.map((student) => (
-            <StudentCard
-              key={student.id}
-              student={student}
+          {userRecords.map((userRecord) => (
+            <UserRecordCard
+              key={userRecord.id}
+              userRecord={userRecord}
               canManage={isAdmin}
               onEdit={openForm}
               onDelete={handleDelete}

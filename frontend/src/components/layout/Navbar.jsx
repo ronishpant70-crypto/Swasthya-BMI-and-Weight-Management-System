@@ -23,7 +23,7 @@ export default function Navbar() {
         { label: "Dashboard", to: "/dashboard" },
         { label: "Profile", to: "/profile" },
         { label: "Weight progress", to: "/progress" },
-        { label: "Students", to: "/students" },
+        { label: "Users", to: "/users" },
         ...(user.role === "admin" ? [{ label: "Admin", to: "/admin" }] : []),
         ...navLinks,
       ]

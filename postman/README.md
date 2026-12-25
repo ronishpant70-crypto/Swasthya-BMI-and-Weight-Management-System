@@ -8,4 +8,4 @@ Import `Swasthya-Sprint-5.postman_collection.json` and `Swasthya-local.postman_e
 4. Run the public requests first, then register and log in as a user. Run the weight and goal requests in order so create requests populate their ID variables.
 5. Run **Login admin** before the Admin CRUD requests. Run logout last.
 
-Requests include response checks for the project's public endpoints, authentication and profile picture routes, user weight and goal CRUD, student CRUD, and admin health tip CRUD. IDs created by the collection are saved to the environment automatically.
+Requests include response checks for the project's public endpoints, authentication and profile picture routes, user weight and goal CRUD, user record CRUD, and admin health tip CRUD. IDs created by the collection are saved to the environment automatically.

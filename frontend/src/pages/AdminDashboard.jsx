@@ -111,8 +111,8 @@ export default function AdminDashboard() {
           <TipForm key={editing?.id || "new-tip"} initial={editing} categories={categories} onSave={save} onCancel={() => setEditing(null)} busy={busy} />
           <div className="mt-6 border-t border-slate-800 pt-5">
             <h3 className="font-semibold text-slate-100">Other admin records</h3>
-            <p className="mt-1 text-sm text-slate-400">Manage the existing student directory from its admin view.</p>
-            <Button as={Link} to="/students" variant="outline" className="mt-4">Open student records</Button>
+            <p className="mt-1 text-sm text-slate-400">Manage user records and their plans from the admin view.</p>
+            <Button as={Link} to="/users" variant="outline" className="mt-4">Open user records</Button>
           </div>
         </Card>
         <Card>

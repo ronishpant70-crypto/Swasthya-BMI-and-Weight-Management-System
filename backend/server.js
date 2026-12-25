@@ -10,7 +10,7 @@ import authRoutes from "./src/routes/authRoutes.js";
 import weightRoutes from "./src/routes/weightRoutes.js";
 import goalRoutes from "./src/routes/goalRoutes.js";
 import wellnessRoutes from "./src/routes/wellnessRoutes.js";
-import studentRoutes from "./src/routes/studentRoutes.js";
+import userRecordRoutes from "./src/routes/userRecordRoutes.js";
 import profileRoutes from "./src/routes/profileRoutes.js";
 import { UPLOAD_ROOT } from "./src/config/paths.js";
 
@@ -47,7 +47,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/weights", weightRoutes);
 app.use("/api/goals", goalRoutes);
 app.use("/api", wellnessRoutes);
-app.use("/api/students", studentRoutes);
+app.use("/api/user-records", userRecordRoutes);
 app.use("/api/profile", profileRoutes);
 
 app.use(notFound);
