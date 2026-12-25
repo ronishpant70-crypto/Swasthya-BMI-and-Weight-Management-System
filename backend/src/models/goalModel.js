@@ -39,6 +39,19 @@ export async function createGoal({
   return result.rows[0];
 }
 
+export async function updateGoal({ goalId, userId, targetWeightKg, startDate, targetDate }) {
+  const result = await pool.query(
+    `UPDATE goals
+     SET target_weight_kg = $3,
+         start_date = COALESCE($4::date, start_date),
+         target_date = $5::date
+     WHERE id = $1 AND user_id = $2
+     RETURNING id, user_id, target_weight_kg, start_date, target_date, created_at`,
+    [goalId, userId, targetWeightKg, startDate || null, targetDate || null],
+  );
+  return result.rows[0];
+}
+
 export async function deleteGoal(goalId, userId) {
   const result = await pool.query(
     "DELETE FROM goals WHERE id = $1 AND user_id = $2 RETURNING id",
