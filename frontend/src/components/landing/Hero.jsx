@@ -25,7 +25,7 @@ export default function Hero() {
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
             Calculate your BMI, plan daily calories, track weight progress, and
-            get practical health tips—all in one simple place.
+            get practical health tips, all in one simple place.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
