@@ -43,7 +43,7 @@ export default function MovementGallery() {
                 alt={poster.alt}
                 loading="lazy"
                 decoding="async"
-                className="mx-auto block h-auto max-h-[72rem] w-full rounded-xl object-contain sm:rounded-2xl"
+                className="mx-auto block h-80 w-full rounded-xl object-contain sm:h-[26rem] sm:rounded-2xl"
               />
               <figcaption className="px-3 py-3 text-sm font-semibold text-slate-300 sm:px-4">
                 {poster.caption}
