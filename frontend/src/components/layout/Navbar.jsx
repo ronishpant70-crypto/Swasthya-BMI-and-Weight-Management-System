@@ -34,7 +34,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-20 bg-brand-700 text-white shadow-xs">
+    <header className="sticky top-0 z-20 bg-slate-950 text-white shadow-xs">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link
           to="/"
@@ -96,7 +96,7 @@ export default function Navbar() {
       {open && (
         <div
           id="mobile-nav"
-          className="border-t border-white/15 bg-brand-800 md:hidden"
+          className="border-t border-white/15 bg-black md:hidden"
         >
           <Container className="flex flex-col gap-1 py-3">
             {visibleNavLinks.map((link) => (

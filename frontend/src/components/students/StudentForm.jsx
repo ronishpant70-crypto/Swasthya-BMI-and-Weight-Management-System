@@ -42,7 +42,7 @@ export default function StudentForm({
   }
   return (
     <Card className="mb-6">
-      <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
+      <h2 className="text-lg font-semibold text-slate-100">{title}</h2>
       <form
         onSubmit={handleSubmit}
         noValidate

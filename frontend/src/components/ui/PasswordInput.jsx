@@ -14,7 +14,7 @@ export default function PasswordInput({
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={id} className="text-sm font-semibold text-slate-700">
+        <label htmlFor={id} className="text-sm font-semibold text-slate-300">
           {label}
         </label>
         {labelRight}
@@ -26,8 +26,8 @@ export default function PasswordInput({
           type={visible ? "text" : "password"}
           aria-invalid={error ? "true" : "false"}
           aria-describedby={errorId}
-          className={`min-h-11 w-full rounded-lg border bg-white py-2 pr-11 pl-3.5 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 ${
-            error ? "border-red-500" : "border-slate-300"
+          className={`min-h-11 w-full rounded-lg border bg-slate-900 py-2 pr-11 pl-3.5 text-base text-slate-100 outline-none transition-colors placeholder:text-slate-400 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 ${
+            error ? "border-red-500" : "border-slate-700"
           } ${className}`}
           {...props}
         />
@@ -36,7 +36,7 @@ export default function PasswordInput({
           onClick={() => setVisible((prev) => !prev)}
           aria-pressed={visible}
           aria-label={visible ? "Hide password" : "Show password"}
-          className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-slate-500 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-700"
+          className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-slate-400 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-700"
         >
           {visible ? (
             <svg

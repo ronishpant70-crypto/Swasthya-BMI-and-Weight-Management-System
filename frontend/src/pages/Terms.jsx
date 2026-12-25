@@ -33,17 +33,17 @@ const sections = [
 
 export default function Terms() {
   return (
-    <section className="bg-slate-50/70 py-12 sm:py-16">
+    <section className="bg-slate-900/80 py-12 sm:py-16">
       <Container className="max-w-3xl">
         <Card className="p-6 sm:p-10">
-          <div className="border-b border-slate-200 pb-6">
+          <div className="border-b border-slate-800 pb-6">
             <p className="text-xs font-bold tracking-wider uppercase text-brand-700">
               Swasthya Legal &amp; Policy
             </p>
-            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">
+            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-100">
               Terms &amp; Conditions and Privacy Policy
             </h1>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-slate-300">
               Last updated: December 2026 &bull; Applicable to all Swasthya web
               application users.
             </p>
@@ -52,17 +52,17 @@ export default function Terms() {
           <div className="mt-6 space-y-6">
             {sections.map((item) => (
               <div key={item.id} id={item.id} className="scroll-mt-20">
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="text-base font-bold text-slate-100">
                   {item.title}
                 </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
                   {item.body}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3 border-t border-slate-200 pt-6">
+          <div className="mt-8 flex flex-wrap gap-3 border-t border-slate-800 pt-6">
             <Button as={Link} to="/register">
               Back to Sign Up
             </Button>

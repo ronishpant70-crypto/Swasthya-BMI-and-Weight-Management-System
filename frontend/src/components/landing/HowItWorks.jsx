@@ -19,8 +19,8 @@ export default function HowItWorks() {
   return (
     <section id="how" className="scroll-mt-16 py-8 sm:py-10">
       <Container>
-        <div className="rounded-2xl border border-slate-200/80 bg-slate-50/90 p-6 sm:p-10">
-          <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
+        <div className="rounded-2xl border border-slate-800/80 bg-slate-900/90 p-6 sm:p-10">
+          <h2 className="text-xl font-extrabold text-slate-100 sm:text-2xl">
             How It Works
           </h2>
 
@@ -31,10 +31,10 @@ export default function HowItWorks() {
                   {index + 1}
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">
+                  <h3 className="text-sm font-bold text-slate-100">
                     {step.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  <p className="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
                     {step.text}
                   </p>
                 </div>

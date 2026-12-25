@@ -90,10 +90,10 @@ export default function Features() {
     <section id="features" className="scroll-mt-16 py-12 sm:py-16">
       <Container>
         <div className="max-w-2xl">
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          <h2 className="text-2xl font-extrabold tracking-tight text-slate-100 sm:text-3xl">
             Essential Tools for Everyday Wellness
           </h2>
-          <p className="mt-2 text-sm text-slate-600 sm:text-base">
+          <p className="mt-2 text-sm text-slate-300 sm:text-base">
             Focused, evidence-based utilities designed to give you clear answers
             without unnecessary clutter.
           </p>

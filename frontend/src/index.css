@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #fff7ed;
-  --color-brand-100: #ffedd5;
-  --color-brand-200: #fed7aa;
-  --color-brand-500: #f97316;
-  --color-brand-600: #ea580c;
-  --color-brand-700: #1f2937;
-  --color-brand-800: #111827;
-  --color-brand-900: #030712;
+  --color-brand-50: #111113;
+  --color-brand-100: #1c1c1f;
+  --color-brand-200: #2b2b30;
+  --color-brand-500: #fb923c;
+  --color-brand-600: #f97316;
+  --color-brand-700: #f97316;
+  --color-brand-800: #ea580c;
+  --color-brand-900: #c2410c;
 }
 
 html {
@@ -25,7 +25,7 @@ body {
     "Segoe UI",
     Roboto,
     sans-serif;
-  color: #0f172a;
-  background-color: #ffffff;
+  color: #f4f4f5;
+  background-color: #09090b;
   -webkit-font-smoothing: antialiased;
 }

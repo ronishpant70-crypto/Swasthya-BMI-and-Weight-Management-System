@@ -11,7 +11,7 @@ export default function Input({
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={id} className="text-sm font-semibold text-slate-700">
+        <label htmlFor={id} className="text-sm font-semibold text-slate-300">
           {label}
         </label>
         {labelRight}
@@ -20,8 +20,8 @@ export default function Input({
         id={id}
         aria-invalid={error ? "true" : "false"}
         aria-describedby={errorId}
-        className={`min-h-11 w-full rounded-lg border bg-white px-3.5 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 ${
-          error ? "border-red-500" : "border-slate-300"
+        className={`min-h-11 w-full rounded-lg border bg-slate-900 px-3.5 text-base text-slate-100 outline-none transition-colors placeholder:text-slate-400 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 ${
+          error ? "border-red-500" : "border-slate-700"
         } ${className}`}
         {...props}
       />

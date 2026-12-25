@@ -5,8 +5,8 @@ export default function StudentCard({ student, canManage, onEdit, onDelete }) {
   const [confirming, setConfirming] = useState(false);
   return (
     <Card>
-      <p className="text-lg font-semibold text-slate-900">{student.name}</p>
-      <p className="text-slate-600">{student.course}</p>
+      <p className="text-lg font-semibold text-slate-100">{student.name}</p>
+      <p className="text-slate-300">{student.course}</p>
       {canManage && (
         <div className="mt-4 flex flex-wrap gap-2">
           {confirming ? (

@@ -4,7 +4,7 @@ export default function GuestRoute() {
   const { user, loading } = useAuth();
   const location = useLocation();
   if (loading) {
-    return <p className="p-10 text-center text-slate-600">Loading...</p>;
+    return <p className="p-10 text-center text-slate-300">Loading...</p>;
   }
   if (user) {
     const destination = location.state?.from?.pathname || "/dashboard";

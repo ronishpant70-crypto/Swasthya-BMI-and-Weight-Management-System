@@ -16,14 +16,14 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="border-t border-slate-200 bg-slate-50/80 py-6"
+      className="border-t border-slate-800 bg-slate-900/80 py-6"
     >
-      <Container className="flex flex-col items-center justify-between gap-4 text-center text-sm text-slate-600 sm:flex-row sm:text-left">
+      <Container className="flex flex-col items-center justify-between gap-4 text-center text-sm text-slate-300 sm:flex-row sm:text-left">
         <div className="flex flex-col items-center gap-1 sm:flex-row sm:gap-3">
           <span className="font-extrabold tracking-wider uppercase text-brand-700">
             SWASTHYA
           </span>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-slate-400">
             &copy; {year} Swasthya. All rights reserved.
           </span>
         </div>
@@ -33,7 +33,7 @@ export default function Footer() {
             <Link
               key={link.label}
               to={link.to}
-              className="text-xs font-medium text-slate-500 transition-colors hover:text-brand-700"
+              className="text-xs font-medium text-slate-400 transition-colors hover:text-brand-700"
             >
               {link.label}
             </Link>

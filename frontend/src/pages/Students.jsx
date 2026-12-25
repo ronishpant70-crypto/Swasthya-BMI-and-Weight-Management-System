@@ -90,10 +90,10 @@ export default function Students() {
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-700">
             Record management
           </p>
-          <h1 className="mt-2 text-3xl font-extrabold text-slate-900">
+          <h1 className="mt-2 text-3xl font-extrabold text-slate-100">
             Students
           </h1>
-          <p className="mt-2 text-slate-600">
+          <p className="mt-2 text-slate-300">
             Browse and search student records. Admins can add, edit, and delete.
           </p>
         </div>
@@ -128,9 +128,9 @@ export default function Students() {
       </div>
 
       <div className="mt-6">
-        {loading && <p className="text-slate-600">Loading students...</p>}
+        {loading && <p className="text-slate-300">Loading students...</p>}
         {!loading && !error && students.length === 0 && (
-          <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-slate-600">
+          <p className="rounded-xl border border-dashed border-slate-700 p-6 text-center text-slate-300">
             No students found. {isAdmin && "Add the first student to get started."}
           </p>
         )}

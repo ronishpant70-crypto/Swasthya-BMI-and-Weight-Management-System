@@ -162,9 +162,9 @@ export default function Register() {
               onChange={handleChange}
               aria-invalid={errors.agreeTerms ? "true" : "false"}
               aria-describedby={errors.agreeTerms ? "terms-error" : undefined}
-              className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 accent-brand-700"
+              className="mt-1 h-4 w-4 shrink-0 rounded border-slate-700 accent-brand-700"
             />
-            <label htmlFor="terms" className="text-xs leading-relaxed text-slate-600">
+            <label htmlFor="terms" className="text-xs leading-relaxed text-slate-300">
               I agree to the{" "}
               <Link
                 to="/terms"

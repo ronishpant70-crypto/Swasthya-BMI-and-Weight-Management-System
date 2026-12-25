@@ -1,6 +1,6 @@
 const styles = {
-  error: "border-red-200 bg-red-50 text-red-700",
-  success: "border-emerald-200 bg-emerald-50 text-emerald-800",
+  error: "border-red-900 bg-red-950 text-red-200",
+  success: "border-emerald-900 bg-emerald-950 text-emerald-200",
 };
 
 export default function Alert({ type = "error", children }) {

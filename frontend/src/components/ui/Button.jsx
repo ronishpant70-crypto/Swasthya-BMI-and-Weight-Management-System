@@ -2,8 +2,8 @@ const variants = {
   primary: "bg-brand-700 text-white hover:bg-brand-800 shadow-xs",
   mint: "bg-brand-100 text-brand-800 hover:bg-brand-200",
   outline: "border border-brand-700 text-brand-700 hover:bg-brand-50",
-  ghost: "text-slate-700 hover:bg-slate-100",
-  light: "bg-white text-brand-700 hover:bg-brand-50 shadow-xs",
+  ghost: "text-slate-300 hover:bg-slate-800",
+  light: "bg-slate-900 text-brand-700 hover:bg-brand-50 shadow-xs",
 };
 
 export default function Button({
